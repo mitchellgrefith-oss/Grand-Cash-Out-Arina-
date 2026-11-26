@@ -185,12 +185,12 @@ footer{max-width:1000px;margin:0 auto;padding:20px 16px 26px;color:#7a869d;font-
     <h2>Customer Support</h2>
     <p>Need help? Contact us through one of the channels below. Please confirm details directly with support before sharing personal or payment information.</p>
     <div class="contact-grid" aria-label="Contact customer support">
-      <button class="contact" type="button" ><span class="brand-icon whatsapp">◉</span>WhatsApp</button>
-      <button class="contact" type="button" ><span class="brand-icon facebook">f</span>Facebook</button>
-      <button class="contact" type="button" ><span class="brand-icon instagram">◎</span>Instagram</button>
-      <button class="contact" type="button" ><span class="brand-icon telegram">➤</span>Telegram</button>
-      <button class="contact" type="button" ><span class="brand-icon email">✉</span>Email</button>
-      <button class="contact live-chat-contact" type="button" ><span class="brand-icon live">💬</span>Live Chat</button>
+      <button class="contact" type="button" data-sealreply-open><span class="brand-icon whatsapp">◉</span>WhatsApp</button>
+      <button class="contact" type="button" data-sealreply-open><span class="brand-icon facebook">f</span>Facebook</button>
+      <button class="contact" type="button" data-sealreply-open><span class="brand-icon instagram">◎</span>Instagram</button>
+      <button class="contact" type="button" data-sealreply-open><span class="brand-icon telegram">➤</span>Telegram</button>
+      <button class="contact" type="button" data-sealreply-open><span class="brand-icon email">✉</span>Email</button>
+      <button class="contact live-chat-contact" type="button" data-sealreply-open><span class="brand-icon live">💬</span>Live Chat</button>
     </div>
   </section>
 </main>
@@ -199,22 +199,22 @@ footer{max-width:1000px;margin:0 auto;padding:20px 16px 26px;color:#7a869d;font-
     <button class="access-close" type="button" aria-label="Close contact options" onclick="closeAccessModal()">×</button>
     <div class="access-game"><div id="accessGameLogo"></div><div><h3 class="access-game-name" id="accessGameName">Game</h3><p class="access-subtitle">Available now with instant access</p></div></div>
     <div class="access-options">
-      <button class="access-option telegram" type="button" ><span class="brand-icon">➤</span>Telegram</button>
-      <button class="access-option facebook" type="button" ><span class="brand-icon">f</span>Facebook</button>
-      <button class="access-option whatsapp" type="button" ><span class="brand-icon">◉</span>WhatsApp</button>
-      <button class="access-option instagram" type="button" ><span class="brand-icon">◎</span>Instagram</button>
-      <button class="access-option email" type="button" ><span class="brand-icon">✉</span>Email</button>
-      <button class="access-option live" type="button" ><span class="brand-icon">💬</span>Live Chat</button>
+      <button class="access-option telegram" type="button" data-sealreply-open><span class="brand-icon">➤</span>Telegram</button>
+      <button class="access-option facebook" type="button" data-sealreply-open><span class="brand-icon">f</span>Facebook</button>
+      <button class="access-option whatsapp" type="button" data-sealreply-open><span class="brand-icon">◉</span>WhatsApp</button>
+      <button class="access-option instagram" type="button" data-sealreply-open><span class="brand-icon">◎</span>Instagram</button>
+      <button class="access-option email" type="button" data-sealreply-open><span class="brand-icon">✉</span>Email</button>
+      <button class="access-option live" type="button" data-sealreply-open><span class="brand-icon">💬</span>Live Chat</button>
     </div>
   </div>
 </div>
 <footer>© 2026 Grand Cash Out Arina. All rights reserved.<br>Game availability and access details should be confirmed with the support team.</footer>
 <nav class="bottom" aria-label="Quick customer support">
-  <button type="button" ><span class="brand-icon whatsapp">◉</span>WhatsApp</button>
-  <button type="button" ><span class="brand-icon facebook">f</span>Facebook</button>
-  <button type="button" ><span class="brand-icon instagram">◎</span>Instagram</button>
-  <button type="button" ><span class="brand-icon telegram">➤</span>Telegram</button>
-  <button type="button" ><span class="brand-icon email">✉</span>Email</button>
+  <button type="button" data-sealreply-open><span class="brand-icon whatsapp">◉</span>WhatsApp</button>
+  <button type="button" data-sealreply-open><span class="brand-icon facebook">f</span>Facebook</button>
+  <button type="button" data-sealreply-open><span class="brand-icon instagram">◎</span>Instagram</button>
+  <button type="button" data-sealreply-open><span class="brand-icon telegram">➤</span>Telegram</button>
+  <button type="button" data-sealreply-open><span class="brand-icon email">✉</span>Email</button>
 </nav>
 <script>
 
@@ -329,37 +329,34 @@ render();
 </script>
 
 <script>
-function openSealReplyChat() {
-  if (window.SealReply && typeof window.SealReply.open === 'function') {
-    window.SealReply.open();
-    return;
-  }
-  // The SealReply script is async; wait briefly if it has not finished loading.
-  let tries = 0;
-  const timer = setInterval(function () {
-    tries++;
+(function () {
+  function openSealReply() {
     if (window.SealReply && typeof window.SealReply.open === 'function') {
-      clearInterval(timer);
       window.SealReply.open();
-    } else if (tries >= 30) {
-      clearInterval(timer);
+      return;
     }
-  }, 200);
-}
+    // The widget loads asynchronously; give it a moment to initialize.
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (window.SealReply && typeof window.SealReply.open === 'function') {
+        clearInterval(timer);
+        window.SealReply.open();
+      } else if (tries >= 30) {
+        clearInterval(timer);
+      }
+    }, 100);
+  }
 
-document.addEventListener('DOMContentLoaded', function () {
-  // Every support/contact channel on the page opens the same SealReply support chat.
-  document.querySelectorAll(
-    '.contact, .access-option, .bottom button'
-  ).forEach(function (button) {
-    button.addEventListener('click', function (event) {
-      event.preventDefault();
-      openSealReplyChat();
-    });
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-sealreply-open]');
+    if (!button) return;
+    event.preventDefault();
+    openSealReply();
   });
-});
+})();
 </script>
-<script src="https://cdn.sealreply.com/widget.js" data-site-key="sk_jb4ynq2ek2widvb4yenkj6a7si" async></script>
 
+<script src="https://cdn.sealreply.com/widget.js" data-site-key="sk_jb4ynq2ek2widvb4yenkj6a7si" async></script>
 </body>
 </html>
