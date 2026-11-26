@@ -330,11 +330,7 @@ render();
 
 <script type="text/javascript">
 var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-function openTawkChat(event) {
-  if (event) event.preventDefault();
-  if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
-    window.Tawk_API.maximize();
-  } else {
+else {
     window.Tawk_API = window.Tawk_API || {};
     window.Tawk_API.onLoad = function () {
       window.Tawk_API.maximize();
@@ -343,6 +339,7 @@ function openTawkChat(event) {
 }
 
 </script>
+
 
 <script src="https://cdn.sealreply.com/widget.js" data-site-key="sk_jb4ynq2ek2widvb4yenkj6a7si" async></script>
 </body>
