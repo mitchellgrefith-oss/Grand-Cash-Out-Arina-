@@ -328,19 +328,38 @@ search.addEventListener('input',()=>render(search.value));
 render();
 </script>
 
-<script type="text/javascript">
-var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-else {
-    window.Tawk_API = window.Tawk_API || {};
-    window.Tawk_API.onLoad = function () {
-      window.Tawk_API.maximize();
-    };
+<script>
+function openSealReplyChat() {
+  if (window.SealReply && typeof window.SealReply.open === 'function') {
+    window.SealReply.open();
+    return;
   }
+  // The SealReply script is async; wait briefly if it has not finished loading.
+  let tries = 0;
+  const timer = setInterval(function () {
+    tries++;
+    if (window.SealReply && typeof window.SealReply.open === 'function') {
+      clearInterval(timer);
+      window.SealReply.open();
+    } else if (tries >= 30) {
+      clearInterval(timer);
+    }
+  }, 200);
 }
 
+document.addEventListener('DOMContentLoaded', function () {
+  // Every support/contact channel on the page opens the same SealReply support chat.
+  document.querySelectorAll(
+    '.contact, .access-option, .bottom button'
+  ).forEach(function (button) {
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      openSealReplyChat();
+    });
+  });
+});
 </script>
-
-
 <script src="https://cdn.sealreply.com/widget.js" data-site-key="sk_jb4ynq2ek2widvb4yenkj6a7si" async></script>
+
 </body>
 </html>
